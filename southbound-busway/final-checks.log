@@ -1,0 +1,72 @@
+commit 7f3e622, Python 3.12.16, eclipse-sumo 1.29.0.1, aarch64
+$ pytest -v
+tests/test_simulation.py::test_real_osm_and_strict_gtfs_corridor_data PASSED [ 12%]
+tests/test_simulation.py::test_abd_busway_has_one_bus_only_lane_each_way PASSED [ 25%]
+tests/test_simulation.py::test_signal_plans_zero_foes_full_coverage_and_contran_ped_clearance PASSED [ 37%]
+tests/test_simulation.py::test_green_wave_offset_direction_verified_live_in_traci PASSED [ 50%]
+tests/test_simulation.py::test_pedestrian_routes_pure_signalized_verified_live_in_traci PASSED [ 62%]
+tests/test_simulation.py::test_stagger_conserves_trips_and_actually_flattens_core_peak PASSED [ 75%]
+tests/test_simulation.py::test_experiment_results_contract_seeds_safety_and_transparency PASSED [ 87%]
+tests/test_simulation.py::test_explicit_offsets_reach_sumo_program_and_leave_phases_unchanged PASSED [100%]
+============================== 8 passed in 7.40s ===============================
+
+$ python scripts/verify_experiments.py
+VERIFY PASS: All data, 180 committed SUMO v0.6 runs (20 seeds 42..61 × 9 experiments, 0 teleports & 0 collisions in 140/140 normal runs with --collision.check-junctions true & ITE red clearance), web screenshots, docs, and secret scans passed.
+  EXP-00 (Hypothetical Ref  ) | veh_h= 99.8± 2.6 ( +0.0% vs EXP-00) | pax_h(mid)=466.8 | ABD NB=18.1 SB=17.9 | car NB=503.9s SB=308.8s | cr_q=36.1 | tele=0.0 coll=0.0
+  EXP-01 (Car-Favor Split   ) | veh_h= 79.4± 1.8 (-20.5% vs EXP-00) | pax_h(mid)=360.8 | ABD NB=20.4 SB=18.8 | car NB=397.5s SB=303.6s | cr_q=38.6 | tele=0.0 coll=0.0
+  EXP-02 (One-Way NB Wave   ) | veh_h= 63.6± 2.8 (-36.3% vs EXP-00) | pax_h(mid)=383.2 | ABD NB=19.5 SB=17.4 | car NB=309.6s SB=299.9s | cr_q=34.4 | tele=0.0 coll=0.0
+  EXP-03 (Two-Way Wave      ) | veh_h= 77.5± 2.9 (-22.3% vs EXP-00) | pax_h(mid)=444.5 | ABD NB=18.0 SB=17.5 | car NB=418.3s SB=256.1s | cr_q=34.9 | tele=0.0 coll=0.0
+  EXP-04 (NB Wave + TSP     ) | veh_h= 62.2± 2.6 (-37.7% vs EXP-00) | pax_h(mid)=382.3 | ABD NB=19.3 SB=17.6 | car NB=307.0s SB=292.1s | cr_q=34.9 | tele=0.0 coll=0.0
+  EXP-05 (Stagger Alone     ) | veh_h= 90.8± 0.6 ( -9.0% vs EXP-00) | pax_h(mid)=451.6 | ABD NB=18.2 SB=17.9 | car NB=457.2s SB=304.7s | cr_q=36.2 | tele=0.0 coll=0.0
+  EXP-06 (Stagger + Wave+TSP) | veh_h= 56.0± 0.6 (-43.9% vs EXP-00) | pax_h(mid)=371.5 | ABD NB=19.4 SB=17.6 | car NB=273.5s SB=291.0s | cr_q=35.1 | tele=0.0 coll=0.0
+  EXP-07 (1.25× Unsynced    ) | veh_h=187.4± 5.1 ( +0.0% vs EXP-07) | pax_h(mid)=593.7 | ABD NB=18.1 SB=17.8 | car NB=741.1s SB=322.6s | cr_q=44.3 | tele=0.0 coll=0.0
+  EXP-08 (1.25× Wave+TSP    ) | veh_h=139.9± 4.8 (-25.3% vs EXP-07) | pax_h(mid)=492.9 | ABD NB=19.4 SB=17.5 | car NB=548.6s SB=297.4s | cr_q=44.2 | tele=0.1 coll=0.0
+exit 0
+
+$ python scripts/build_network.py --force-netconvert  (compared with the committed files)
+exit 0
+corridor_topology.json identical
+net body identical (header holds the build time and paths)
+
+$ python scripts/offset_sensitivity.py --summary; python scripts/plot_offset_sensitivity.py
+results/offset_sensitivity_summary.json identical
+docs/figures/offset-sensitivity.svg identical
+
+$ python scripts/import_sensitivity.py --summary
+
+Vehicle-hours lost, seeds 42..51: mean of EXP-00, then paired differences ± 95% CI
+
+| Variant | `EXP-00` | `01` vs `00` | `02` vs `00` | `06` vs `00` | `01` vs `02` | `06` vs `01` | `04` vs `02` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `published` | `102.2` | `-21.7 ± 2.4` | `-36.7 ± 3.0` | `-46.0 ± 4.5` | `+15.0 ± 2.6` | `-24.3 ± 3.4` | `-1.8 ± 1.4` |
+| `no_s05_exception` | `244.9` | `-9.3 ± 4.8` | `-1.7 ± 5.5` | `-26.5 ± 10.6` | `-7.6 ± 3.8` | `-17.2 ± 9.1` | `+3.8 ± 4.0` |
+| `s05_turns_only` | `92.4` | `-11.1 ± 4.0` | `-23.9 ± 1.9` | `-30.5 ± 3.9` | `+12.8 ± 4.1` | `-19.4 ± 2.1` | `+1.9 ± 2.0` |
+| `neither` | `251.8` | `-6.4 ± 5.5` | `-7.5 ± 6.9` | `-37.1 ± 6.2` | `+1.1 ± 10.2` | `-30.7 ± 8.6` | `+0.4 ± 5.3` |
+| `busway_not_main` | `154.7` | `-27.7 ± 4.3` | `-34.9 ± 4.6` | `-69.9 ± 6.8` | `+7.1 ± 3.5` | `-42.2 ± 5.0` | `-3.5 ± 3.1` |
+| `buses_with_cars` | `109.0` | `-23.8 ± 1.3` | `-43.1 ± 1.3` | `-52.4 ± 3.4` | `+19.3 ± 1.7` | `-28.6 ± 3.2` | `-1.1 ± 1.7` |
+
+Person-hours lost (mid), seeds 42..51: mean of EXP-00, then paired differences ± 95% CI
+
+| Variant | `EXP-00` | `01` vs `00` | `02` vs `00` | `06` vs `00` | `01` vs `02` | `06` vs `01` | `04` vs `02` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `published` | `469.5` | `-105.4 ± 7.3` | `-83.5 ± 7.5` | `-97.1 ± 12.1` | `-21.9 ± 9.1` | `+8.3 ± 12.2` | `+0.2 ± 4.6` |
+| `no_s05_exception` | `669.0` | `-69.8 ± 10.4` | `-24.5 ± 13.4` | `-74.4 ± 20.8` | `-45.4 ± 11.6` | `-4.5 ± 18.7` | `-3.0 ± 13.5` |
+| `s05_turns_only` | `483.0` | `-50.1 ± 8.1` | `+0.8 ± 8.4` | `-15.4 ± 7.5` | `-50.9 ± 10.2` | `+34.7 ± 5.3` | `-4.9 ± 12.4` |
+| `neither` | `720.6` | `-36.4 ± 9.1` | `-50.7 ± 10.4` | `-113.2 ± 12.8` | `+14.3 ± 11.0` | `-76.8 ± 12.0` | `-11.5 ± 6.8` |
+| `busway_not_main` | `543.0` | `-103.3 ± 16.3` | `-38.2 ± 16.1` | `-130.4 ± 13.5` | `-65.1 ± 10.1` | `-27.1 ± 11.1` | `-45.8 ± 10.3` |
+| `buses_with_cars` | `535.4` | `-142.2 ± 19.9` | `-167.8 ± 16.5` | `-182.6 ± 17.0` | `+25.5 ± 12.1` | `-40.4 ± 12.7` | `-1.3 ± 9.0` |
+
+no_s05_exception: 50 runs; with unfinished_measured: 0, uninserted_vehicles: 0, teleports: 8, collisions: 0
+s05_turns_only: 50 runs; with unfinished_measured: 0, uninserted_vehicles: 0, teleports: 0, collisions: 0
+neither: 50 runs; with unfinished_measured: 0, uninserted_vehicles: 0, teleports: 11, collisions: 0
+busway_not_main: 50 runs; with unfinished_measured: 0, uninserted_vehicles: 0, teleports: 4, collisions: 0
+buses_with_cars: 50 runs; with unfinished_measured: 0, uninserted_vehicles: 0, teleports: 0, collisions: 0
+
+$ python -m src.run_experiments --only EXP-00,EXP-02,EXP-04 --seeds 42  (compared with results/runs.csv)
+Running 3 SUMO v0.6 simulations (--collision.check-junctions true, 150s ITE red clearance) across 3 workers...
+EXP-00 s=42 | veh_h= 94.3 pax_h(mid)=452.0 | ABD NB=18.3 SB=18.0 | car NB=474.8s SB=308.9s | cr_q=40 ped=62.9s | unfin=0 tele=0 coll=0 tsp=0/0
+EXP-02 s=42 | veh_h= 59.1 pax_h(mid)=380.4 | ABD NB=19.3 SB=17.3 | car NB=282.1s SB=301.8s | cr_q=36 ped=67.3s | unfin=0 tele=0 coll=0 tsp=0/0
+EXP-04 s=42 | veh_h= 58.4 pax_h(mid)=379.0 | ABD NB=19.3 SB=17.4 | car NB=284.4s SB=293.8s | cr_q=37 ped=69.0s | unfin=0 tele=0 coll=0 tsp=109/0
+
+Saved simulations/santo-andre-pereira-barreto/results/runs.csv (3 runs) and simulations/santo-andre-pereira-barreto/results/summary.json
+3 runs, 189 fields compared, 0 different

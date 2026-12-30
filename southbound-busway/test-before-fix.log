@@ -1,0 +1,15 @@
+            used = {v.attrib["route"] for v in root.iter("vehicle") if v.attrib["id"].startswith(f"trolley_{direction}_")}
+            assert used, f"No {direction} trunk buses in the demand"
+            for route_id in used:
+                for edge_id in routes[route_id]:
+                    assert not lanes_open_to(edge_id, "passenger"), f"{route_id} shares {edge_id} with cars"
+>                   assert len(lanes_open_to(edge_id, "bus")) == 1, f"{edge_id} is not a single bus lane"
+E                   AssertionError: 721646866#0 is not a single bus lane
+E                   assert 2 == 1
+E                    +  where 2 = len([<sumolib.net.lane.Lane object at 0xffffa1140c20>, <sumolib.net.lane.Lane object at 0xffffa1140e30>])
+E                    +    where [<sumolib.net.lane.Lane object at 0xffffa1140c20>, <sumolib.net.lane.Lane object at 0xffffa1140e30>] = <function test_abd_busway_has_one_bus_only_lane_each_way.<locals>.lanes_open_to at 0xffffa0607ce0>('721646866#0', 'bus')
+
+tests/test_simulation.py:107: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_simulation.py::test_abd_busway_has_one_bus_only_lane_each_way
+1 failed, 7 deselected in 0.63s
