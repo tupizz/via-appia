@@ -1,0 +1,183 @@
+Final checks on commit 070da2736ab94cca0c738bb4814a746cc4d16bfe
+Base: ee07e65150dd31d3c2d42d71eb7a3402fbb0976e
+Date: 2026-12-31T12:25Z
+Run from simulations/santo-andre-pereira-barreto in a clean copy of the commit, in a Linux container.
+
+== On the base (main) ==
+$ pytest -q
+1 failed, 16 passed: test_published_runs_repeat_and_nothing_is_out_of_date
+  veh_hours_abd_nb 2.38 != 2.82, veh_hours_car_sb 30.74 != 19.21, and others
+$ build the 0.9 m/s plan, as scripts/walking_speed.py does
+ValueError: Cycle 150.0s too short for CONTRAN minimums + physical clearance at S05: avail=81.0s < min_sum=85.0s
+  (the message names the junction by its long network id, shortened here to S05)
+
+== On this commit ==
+$ uname -sm; python --version; sumo --version
+Linux aarch64
+Python 3.12.16
+Eclipse SUMO sumo 1.29.0
+
+$ pytest -v
+tests/test_simulation.py::test_real_osm_and_strict_gtfs_corridor_data PASSED [  3%]
+tests/test_simulation.py::test_abd_busway_has_one_bus_only_lane_each_way PASSED [  7%]
+tests/test_simulation.py::test_signal_plans_zero_foes_full_coverage_and_contran_ped_clearance PASSED [ 10%]
+tests/test_simulation.py::test_green_wave_offset_direction_verified_live_in_traci PASSED [ 14%]
+tests/test_simulation.py::test_pedestrian_routes_pure_signalized_verified_live_in_traci PASSED [ 17%]
+tests/test_simulation.py::test_stagger_conserves_trips_and_actually_flattens_core_peak PASSED [ 21%]
+tests/test_simulation.py::test_experiment_results_contract_seeds_safety_and_transparency PASSED [ 25%]
+tests/test_simulation.py::test_explicit_offsets_reach_sumo_program_and_leave_phases_unchanged PASSED [ 28%]
+tests/test_walking_speed.py::test_clearance_follows_the_walking_speed PASSED [ 32%]
+tests/test_walking_speed.py::test_shortest_cycle_and_a_cycle_that_is_too_short PASSED [ 35%]
+tests/test_walking_speed.py::test_shared_cycle_is_the_shortest_5_s_step_that_fits_every_signal PASSED [ 39%]
+tests/test_walking_speed.py::test_green_wave_offsets_use_the_cycle_of_the_plan[150.0-NB-3.0] PASSED [ 42%]
+tests/test_walking_speed.py::test_green_wave_offsets_use_the_cycle_of_the_plan[155.0-NB-153.0] PASSED [ 46%]
+tests/test_walking_speed.py::test_green_wave_offsets_use_the_cycle_of_the_plan[306.0-NB-153.0] PASSED [ 50%]
+tests/test_walking_speed.py::test_green_wave_offsets_use_the_cycle_of_the_plan[306.0-BOTH-153.0] PASSED [ 53%]
+tests/test_walking_speed.py::test_cross_traffic_waits_for_the_clearance_the_yellow_and_the_all_red PASSED [ 57%]
+tests/test_walking_speed.py::test_cost_is_paired_by_seed_and_weighted_by_passengers PASSED [ 60%]
+tests/test_walking_speed.py::test_total_cost_is_the_longer_cycle_plus_the_longer_crossing_times PASSED [ 64%]
+tests/test_walking_speed.py::test_s09_can_use_the_crossing_length_on_the_map PASSED [ 67%]
+tests/test_walking_speed.py::test_published_runs_repeat_and_nothing_is_out_of_date PASSED [ 71%]
+tests/test_walking_speed.py::test_a_run_gives_sumo_the_plan_it_asks_for[asked0-150.0-13.0] PASSED [ 75%]
+tests/test_walking_speed.py::test_a_run_gives_sumo_the_plan_it_asks_for[asked1-150.0-14.0] PASSED [ 78%]
+tests/test_walking_speed.py::test_a_run_gives_sumo_the_plan_it_asks_for[asked2-155.0-13.0] PASSED [ 82%]
+tests/test_walking_speed.py::test_a_run_gives_sumo_the_plan_it_asks_for[asked3-155.0-16.0] PASSED [ 85%]
+tests/test_walking_speed.py::test_a_job_simulates_the_plan_its_row_names[job0-155.0-13.0-30.0-True] PASSED [ 89%]
+tests/test_walking_speed.py::test_a_job_simulates_the_plan_its_row_names[job1-155.0-16.0-16.0-False] PASSED [ 92%]
+tests/test_walking_speed.py::test_signal_times_in_live_sumo[1.1-150.0] PASSED [ 96%]
+tests/test_walking_speed.py::test_signal_times_in_live_sumo[0.9-155.0] PASSED [100%]
+============================= 28 passed in 22.66s ==============================
+
+$ python scripts/verify_experiments.py
+VERIFY PASS: All data, 180 committed SUMO v0.6 runs (20 seeds 42..61 × 9 experiments, 0 teleports & 0 collisions in 140/140 normal runs with --collision.check-junctions true & ITE red clearance), web screenshots, docs, and secret scans passed.
+  EXP-00 (Hypothetical Ref  ) | veh_h= 99.8± 2.6 ( +0.0% vs EXP-00) | pax_h(mid)=466.8 | ABD NB=18.1 SB=17.9 | car NB=503.9s SB=308.8s | cr_q=36.1 | tele=0.0 coll=0.0
+  EXP-01 (Car-Favor Split   ) | veh_h= 79.4± 1.8 (-20.5% vs EXP-00) | pax_h(mid)=360.8 | ABD NB=20.4 SB=18.8 | car NB=397.5s SB=303.6s | cr_q=38.6 | tele=0.0 coll=0.0
+  EXP-02 (One-Way NB Wave   ) | veh_h= 63.6± 2.8 (-36.3% vs EXP-00) | pax_h(mid)=383.2 | ABD NB=19.5 SB=17.4 | car NB=309.6s SB=299.9s | cr_q=34.4 | tele=0.0 coll=0.0
+  EXP-03 (Two-Way Wave      ) | veh_h= 77.5± 2.9 (-22.3% vs EXP-00) | pax_h(mid)=444.5 | ABD NB=18.0 SB=17.5 | car NB=418.3s SB=256.1s | cr_q=34.9 | tele=0.0 coll=0.0
+  EXP-04 (NB Wave + TSP     ) | veh_h= 62.2± 2.6 (-37.7% vs EXP-00) | pax_h(mid)=382.3 | ABD NB=19.3 SB=17.6 | car NB=307.0s SB=292.1s | cr_q=34.9 | tele=0.0 coll=0.0
+  EXP-05 (Stagger Alone     ) | veh_h= 90.8± 0.6 ( -9.0% vs EXP-00) | pax_h(mid)=451.6 | ABD NB=18.2 SB=17.9 | car NB=457.2s SB=304.7s | cr_q=36.2 | tele=0.0 coll=0.0
+  EXP-06 (Stagger + Wave+TSP) | veh_h= 56.0± 0.6 (-43.9% vs EXP-00) | pax_h(mid)=371.5 | ABD NB=19.4 SB=17.6 | car NB=273.5s SB=291.0s | cr_q=35.1 | tele=0.0 coll=0.0
+  EXP-07 (1.25× Unsynced    ) | veh_h=187.4± 5.1 ( +0.0% vs EXP-07) | pax_h(mid)=593.7 | ABD NB=18.1 SB=17.8 | car NB=741.1s SB=322.6s | cr_q=44.3 | tele=0.0 coll=0.0
+  EXP-08 (1.25× Wave+TSP    ) | veh_h=139.9± 4.8 (-25.3% vs EXP-07) | pax_h(mid)=492.9 | ABD NB=19.4 SB=17.5 | car NB=548.6s SB=297.4s | cr_q=44.2 | tele=0.1 coll=0.0
+exit code 0
+
+$ python scripts/walking_speed.py --summary, after deleting the summary and the page data
+identical to the commit: results/walking_speed_summary.json
+identical to the commit: web/crossing-data.js
+
+$ pytest web/tests (the hub that copies this page)
+1 passed in 0.31s
+
+$ community check (English, local links, whitespace)
+Community checks passed.
+
+$ published files changed against the base (expected: none)
+(none)
+
+$ sixteen deliberate breaks, one at a time on private copies, then pytest tests/test_walking_speed.py
+caught: phases keep the 150 s cycle
+caught: two-way wave keeps the 150 s cycle
+caught: given offsets taken modulo 150 s
+caught: one-way wave offsets taken modulo 150 s
+caught: run_single drops the cycle
+caught: the default cycle becomes 155 s
+caught: the shared cycle rounds down
+caught: the shared cycle looks at one signal only
+caught: the total leaves out the longer cycle
+caught: the two parts are swapped
+caught: a job drops the cycle
+caught: a job drops the walking speed
+caught: a job ignores the mapped S09 crossing
+caught: a job always takes the first experiment
+caught: the costs are rounded twice again
+caught: a missing seed goes unnoticed
+
+$ numbers with an interval, recomputed from the raw runs without rounding in between
+README section: 11 numbers, 0 wrong
+docs/WALKING_SPEED.md: 36 numbers, 0 wrong
+pr-body.md: 21 numbers, 0 wrong (6 of them from the runs on main)
+
+$ S05 at 1.1 m/s, seconds per cycle, read from the state of every phase
+cycle 150: 69 changing from one movement to the next (43 with another vehicle movement on green, 26 with none, 20 of those with everything red), 81 in green phases
+cycle 155: 69 changing from one movement to the next (43 with another vehicle movement on green, 26 with none, 20 of those with everything red), 86 in green phases
+
+$ web/crossing.html against values worked out separately from the summary
+Chromium, WebKit and Firefox, 1280 and 390 px, English and Portuguese, 8 signals x 21 paces each
+10464 page checks passed, 0 failed
+
+$ sideways scroll, cut text and console at 1280, 390 and 320 px (the page has one theme; dark system setting tried too)
+chromium 1280 en light scroll 1280 / 1280 clipped [] no console problems
+chromium 1280 en dark scroll 1280 / 1280 clipped [] no console problems
+chromium 1280 pt light scroll 1280 / 1280 clipped [] no console problems
+chromium 1280 pt dark scroll 1280 / 1280 clipped [] no console problems
+chromium 390 en light scroll 390 / 390 clipped [] no console problems
+chromium 390 en dark scroll 390 / 390 clipped [] no console problems
+chromium 390 pt light scroll 390 / 390 clipped [] no console problems
+chromium 390 pt dark scroll 390 / 390 clipped [] no console problems
+chromium 320 en light scroll 320 / 320 clipped [] no console problems
+chromium 320 en dark scroll 320 / 320 clipped [] no console problems
+chromium 320 pt light scroll 320 / 320 clipped [] no console problems
+chromium 320 pt dark scroll 320 / 320 clipped [] no console problems
+webkit 1280 en light scroll 1280 / 1280 clipped [] no console problems
+webkit 1280 en dark scroll 1280 / 1280 clipped [] no console problems
+webkit 1280 pt light scroll 1280 / 1280 clipped [] no console problems
+webkit 1280 pt dark scroll 1280 / 1280 clipped [] no console problems
+webkit 390 en light scroll 390 / 390 clipped [] no console problems
+webkit 390 en dark scroll 390 / 390 clipped [] no console problems
+webkit 390 pt light scroll 390 / 390 clipped [] no console problems
+webkit 390 pt dark scroll 390 / 390 clipped [] no console problems
+webkit 320 en light scroll 320 / 320 clipped [] no console problems
+webkit 320 en dark scroll 320 / 320 clipped [] no console problems
+webkit 320 pt light scroll 320 / 320 clipped [] no console problems
+webkit 320 pt dark scroll 320 / 320 clipped [] no console problems
+firefox 1280 en light scroll 1280 / 1280 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 1280 en dark scroll 1280 / 1280 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 1280 pt light scroll 1280 / 1280 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 1280 pt dark scroll 1280 / 1280 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 390 en light scroll 390 / 390 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 390 en dark scroll 390 / 390 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 390 pt light scroll 390 / 390 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 390 pt dark scroll 390 / 390 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 320 en light scroll 320 / 320 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 320 en dark scroll 320 / 320 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 320 pt light scroll 320 / 320 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+firefox 320 pt dark scroll 320 / 320 clipped [] one font warning (roboto-mono.woff2, not changed here), no errors
+
+== On commit 50a0b25, five commits earlier. No simulation code or input has changed since ==
+$ python scripts/walking_speed.py --workers 5 (240 runs, once, on the same code and network)
+started 11:30:18Z, finished 11:55:57Z, exit code 0
+0 runs with a teleport, 1 with a collision, 0 with an unfinished or uninserted trip
+the 40 runs of the published plan on the network as drawn equal results/runs.csv in every column they share (checked by pytest)
+
+$ one seed (42) of each other published experiment, repeated and compared with results/runs.csv
+EXP-01 42 63 of 63 columns compared, EQUAL
+EXP-03 42 63 of 63 columns compared, EQUAL
+EXP-04 42 63 of 63 columns compared, EQUAL
+EXP-05 42 63 of 63 columns compared, EQUAL
+EXP-06 42 63 of 63 columns compared, EQUAL
+EXP-07 42 63 of 63 columns compared, EQUAL
+EXP-08 42 63 of 63 columns compared, EQUAL
+
+$ the run with a collision, repeated with --collision-output (EXP-00, 0.9 m/s, 155 s, S09 timed for 14.2 m, seed 53)
+collisions 1, teleports 0, same vehicle-hours as the published run (96.6)
+t=2757 s, a crossing at S08: car at 0.00 m/s, person on foot at 1.50 m/s
+
+$ bus priority in another cycle: EXP-04, 155 s, seed 42, first 1500 s. No published run uses this and no automated test covers it
+155 s between actions (this branch): 22 actions at 6 signals, shortest gap at one signal 155 s
+150 s between actions (the old fixed value): 22 actions at 6 signals, shortest gap at one signal 150 s
+
+$ separate check, not part of the published runs: move every signal of the green wave (EXP-02, 1.1 m/s) by the same number of seconds
+24 runs, seeds 42 and 43, S09 as drawn. Mean seconds lost per bus passenger and per car.
+cycle_s shift_s bus_passenger car
+150.0 0 222.17 98.06
+150.0 25 223.46 104.69
+150.0 50 241.24 105.1
+150.0 75 246.29 105.38
+150.0 100 268.62 100.39
+150.0 125 227.54 102.49
+155.0 0 260.43 102.98
+155.0 25 252.02 108.52
+155.0 50 250.89 105.17
+155.0 75 248.07 101.6
+155.0 100 238.79 100.92
+155.0 125 253.95 101.87
