@@ -1,0 +1,180 @@
+Final checks of the files of commit 92b076b1d93c128b4ef13338684709ce638ad5b5
+Tree: 7b0c231882a674539229a0a23a930674f62c2bf3
+The checks ran on d48bceed682056e597ed385f32e9dd4c6e874fde, which has the same tree. After them, only the message of an earlier commit was corrected.
+Base: ee07e65150dd31d3c2d42d71eb7a3402fbb0976e (main)
+Date: 2026-12-31T14:04Z
+The study ran from git archive copies of the commit, with several checks at the same time on a shared machine.
+
+$ git status --short
+(clean if empty)
+
+$ uname -sm; python --version; sumo --version
+Linux aarch64
+Python 3.12.16
+Eclipse SUMO sumo 1.29.0
+
+$ pytest -v
+============================= test session starts ==============================
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 42 items
+
+tests/test_simulation.py::test_real_osm_and_strict_gtfs_corridor_data PASSED [  2%]
+tests/test_simulation.py::test_abd_busway_has_one_bus_only_lane_each_way PASSED [  4%]
+tests/test_simulation.py::test_signal_plans_zero_foes_full_coverage_and_contran_ped_clearance PASSED [  7%]
+tests/test_simulation.py::test_green_wave_offset_direction_verified_live_in_traci PASSED [  9%]
+tests/test_simulation.py::test_pedestrian_routes_pure_signalized_verified_live_in_traci PASSED [ 11%]
+tests/test_simulation.py::test_stagger_conserves_trips_and_actually_flattens_core_peak PASSED [ 14%]
+tests/test_simulation.py::test_experiment_results_contract_seeds_safety_and_transparency PASSED [ 16%]
+tests/test_simulation.py::test_explicit_offsets_reach_sumo_program_and_leave_phases_unchanged PASSED [ 19%]
+tests/test_trajectories.py::test_exported_trips_are_the_published_run[together] PASSED [ 21%]
+tests/test_trajectories.py::test_exported_trips_are_the_published_run[wave] PASSED [ 23%]
+tests/test_trajectories.py::test_counts_are_a_recount_of_the_lines[nb] PASSED [ 26%]
+tests/test_trajectories.py::test_counts_are_a_recount_of_the_lines[sb] PASSED [ 28%]
+tests/test_trajectories.py::test_followed_car_has_the_most_ordinary_change[nb] PASSED [ 30%]
+tests/test_trajectories.py::test_followed_car_has_the_most_ordinary_change[sb] PASSED [ 33%]
+tests/test_trajectories.py::test_comparison_with_the_other_runs PASSED   [ 35%]
+tests/test_trajectories.py::test_a_line_lasts_as_long_as_its_trip PASSED [ 38%]
+tests/test_trajectories.py::test_strip_counts_the_vehicles_drawn_as_standing[nb-together] PASSED [ 40%]
+tests/test_trajectories.py::test_strip_counts_the_vehicles_drawn_as_standing[nb-wave] PASSED [ 42%]
+tests/test_trajectories.py::test_strip_counts_the_vehicles_drawn_as_standing[sb-together] PASSED [ 45%]
+tests/test_trajectories.py::test_strip_counts_the_vehicles_drawn_as_standing[sb-wave] PASSED [ 47%]
+tests/test_trajectories.py::test_a_line_stands_as_long_as_its_trip_did PASSED [ 50%]
+tests/test_trajectories.py::test_no_line_is_faster_than_the_vehicles PASSED [ 52%]
+tests/test_trajectories.py::test_no_drawn_line_passes_through_a_red_bar PASSED [ 54%]
+tests/test_trajectories.py::test_trip_times_equal_the_trip_summary[together] PASSED [ 57%]
+tests/test_trajectories.py::test_trip_times_equal_the_trip_summary[wave] PASSED [ 59%]
+tests/test_trajectories.py::test_lines_are_where_sumo_has_the_vehicles PASSED [ 61%]
+tests/test_trajectories.py::test_red_bars_equal_the_signal_states[together] PASSED [ 64%]
+tests/test_trajectories.py::test_red_bars_equal_the_signal_states[wave] PASSED [ 66%]
+tests/test_trajectories.py::test_no_vehicle_leaves_a_stop_line_on_red[together] PASSED [ 69%]
+tests/test_trajectories.py::test_no_vehicle_leaves_a_stop_line_on_red[wave] PASSED [ 71%]
+tests/test_trajectories.py::test_standing_vehicles_are_the_ones_in_sumo[together] PASSED [ 73%]
+tests/test_trajectories.py::test_standing_vehicles_are_the_ones_in_sumo[wave] PASSED [ 76%]
+tests/test_trajectories.py::test_committed_file_is_what_the_script_writes PASSED [ 78%]
+tests/test_walking_speed.py::test_clearance_follows_the_walking_speed PASSED [ 80%]
+tests/test_walking_speed.py::test_shortest_cycle_and_a_cycle_that_is_too_short PASSED [ 83%]
+tests/test_walking_speed.py::test_cross_traffic_waits_for_the_clearance_the_yellow_and_the_all_red PASSED [ 85%]
+tests/test_walking_speed.py::test_cost_is_paired_by_seed_and_weighted_by_passengers PASSED [ 88%]
+tests/test_walking_speed.py::test_s09_can_use_the_crossing_length_on_the_map PASSED [ 90%]
+tests/test_walking_speed.py::test_published_runs_repeat_and_nothing_is_out_of_date FAILED [ 92%]
+tests/test_walking_speed.py::test_a_run_gives_sumo_the_plan_for_its_walking_speed[1.1-13.0] PASSED [ 95%]
+tests/test_walking_speed.py::test_a_run_gives_sumo_the_plan_for_its_walking_speed[1.0-14.0] PASSED [ 97%]
+tests/test_walking_speed.py::test_signal_times_in_live_sumo PASSED       [100%]
+
+=================================== FAILURES ===================================
+____________ test_published_runs_repeat_and_nothing_is_out_of_date _____________
+tests/test_walking_speed.py:139: in test_published_runs_repeat_and_nothing_is_out_of_date
+    assert {k: v for k, v in r.items() if k in old} == {k: old[k] for k in r if k in old}
+E   AssertionError: assert {'exp_id': 'E...: '1180', ...} == {'exp_id': 'E...: '1180', ...}
+E     
+E     Omitting 12 identical items, use -vv to show
+E     Differing items:
+E     {'cross_max_queue_veh': '42'} != {'cross_max_queue_veh': '40'}
+E     {'veh_hours_total': '128.43'} != {'veh_hours_total': '94.32'}
+E     {'veh_hours_abd_sb': '5.08'} != {'veh_hours_abd_sb': '2.96'}
+E     {'veh_hours_car_sb': '30.74'} != {'veh_hours_car_sb': '19.21'}...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/test_walking_speed.py::test_published_runs_repeat_and_nothing_is_out_of_date
+======================== 1 failed, 41 passed in 36.69s =========================
+
+The one failure is on main too: at ee07e65, before this branch, the same test fails and 16 pass.
+
+$ pytest -q --durations=3 tests/test_trajectories.py   (the 25 new tests alone, twice 15 simulated minutes)
+.........................                                                [100%]
+============================= slowest 3 durations ==============================
+10.82s setup    tests/test_trajectories.py::test_trip_times_equal_the_trip_summary[together]
+3.03s call     tests/test_trajectories.py::test_committed_file_is_what_the_script_writes
+1.91s call     tests/test_trajectories.py::test_lines_are_where_sumo_has_the_vehicles
+25 passed in 22.44s
+
+$ python scripts/export_trajectories.py   (then compared with the committed file)
+EXP-00 seed 42: 63 values equal results/runs.csv
+EXP-02 seed 42: 63 values equal results/runs.csv
+Exported web/lines-data.js (309,242 bytes)
+
+real	0m39.318s
+user	0m42.700s
+sys	0m6.038s
+web/lines-data.js: identical, 309242 bytes
+
+$ python scripts/verify_experiments.py
+VERIFY PASS: All data, 180 committed SUMO v0.6 runs (20 seeds 42..61 × 9 experiments, 0 teleports & 0 collisions in 140/140 normal runs with --collision.check-junctions true & ITE red clearance), web screenshots, docs, and secret scans passed.
+  EXP-00 (Hypothetical Ref  ) | veh_h= 99.8± 2.6 ( +0.0% vs EXP-00) | pax_h(mid)=466.8 | ABD NB=18.1 SB=17.9 | car NB=503.9s SB=308.8s | cr_q=36.1 | tele=0.0 coll=0.0
+  EXP-01 (Car-Favor Split   ) | veh_h= 79.4± 1.8 (-20.5% vs EXP-00) | pax_h(mid)=360.8 | ABD NB=20.4 SB=18.8 | car NB=397.5s SB=303.6s | cr_q=38.6 | tele=0.0 coll=0.0
+  EXP-02 (One-Way NB Wave   ) | veh_h= 63.6± 2.8 (-36.3% vs EXP-00) | pax_h(mid)=383.2 | ABD NB=19.5 SB=17.4 | car NB=309.6s SB=299.9s | cr_q=34.4 | tele=0.0 coll=0.0
+  EXP-03 (Two-Way Wave      ) | veh_h= 77.5± 2.9 (-22.3% vs EXP-00) | pax_h(mid)=444.5 | ABD NB=18.0 SB=17.5 | car NB=418.3s SB=256.1s | cr_q=34.9 | tele=0.0 coll=0.0
+  EXP-04 (NB Wave + TSP     ) | veh_h= 62.2± 2.6 (-37.7% vs EXP-00) | pax_h(mid)=382.3 | ABD NB=19.3 SB=17.6 | car NB=307.0s SB=292.1s | cr_q=34.9 | tele=0.0 coll=0.0
+  EXP-05 (Stagger Alone     ) | veh_h= 90.8± 0.6 ( -9.0% vs EXP-00) | pax_h(mid)=451.6 | ABD NB=18.2 SB=17.9 | car NB=457.2s SB=304.7s | cr_q=36.2 | tele=0.0 coll=0.0
+  EXP-06 (Stagger + Wave+TSP) | veh_h= 56.0± 0.6 (-43.9% vs EXP-00) | pax_h(mid)=371.5 | ABD NB=19.4 SB=17.6 | car NB=273.5s SB=291.0s | cr_q=35.1 | tele=0.0 coll=0.0
+  EXP-07 (1.25× Unsynced    ) | veh_h=187.4± 5.1 ( +0.0% vs EXP-07) | pax_h(mid)=593.7 | ABD NB=18.1 SB=17.8 | car NB=741.1s SB=322.6s | cr_q=44.3 | tele=0.0 coll=0.0
+  EXP-08 (1.25× Wave+TSP    ) | veh_h=139.9± 4.8 (-25.3% vs EXP-07) | pax_h(mid)=492.9 | ABD NB=19.4 SB=17.5 | car NB=548.6s SB=297.4s | cr_q=44.2 | tele=0.1 coll=0.0
+
+$ pytest -q   (local merge of this branch with #17 at 83c904f)
+.....................................................                    [100%]
+53 passed in 43.06s
+
+$ pytest web/tests   (the hub that copies this page)
+.                                                                        [100%]
+1 passed in 0.44s
+
+$ community check (English, local links, whitespace)
+Community checks passed.
+
+$ git merge-tree --write-tree HEAD <pull request>
+#17 at 83c904f: no conflict
+#16 at 2f5d103: no conflict
+
+$ node page-check.cjs <web/lines.html of the commit> <engine>
+Not part of the test suite of the study. Needs Playwright.
+1280, 768, 390 and 320 px, English and Portuguese, both directions, reduced motion. Per view:
+fonts, language, direction, no sideways scroll (table closed and open), no console error, no outside request,
+title and legend before the diagrams, counts equal to the data, first car equal to the data, labels that do not overlap,
+44 px to press on the language, previous, next, play, car and bus buttons, car and bus switch, previous and next, taps
+(phones in Chromium and WebKit) or 20 pointer positions (the sentence and the switch agree with the highlighted vehicle,
+the picked one comes back), a paused moment that stays, the last trips of the hour with all their labels (1280 and 768 px),
+keys, text contrast, visible focus (not in WebKit). With motion on: the title of the lower diagram changes when the lights move.
+chromium 161.0.8219.4: lowest contrast 4.95 (Santo André · Av. Pereira Barr)
+chromium: 1001 of 1001 checks passed
+webkit 27.2: lowest contrast 4.95 (Santo André · Av. Pereira Barr)
+webkit: 985 of 985 checks passed
+firefox 162.0.1: lowest contrast 4.95 (Santo André · Av. Pereira Barr)
+firefox: 1505 of 1505 checks passed
+
+$ 24 deliberate errors, one at a time, in a copy of the study; which of the 25 tests fail
+passed  nothing changed (control): 25 passed in 16.26s
+caught  the two plans swapped: test_committed_file_is_what_the_script_writes, test_counts_are_a_recount_of_the_lines, test_exported_trips_are_the_published_run, test_lines_are_where_sumo_has_the_vehicles, test_no_drawn_line_passes_through_a_red_bar, test_strip_counts_the_vehicles_drawn_as_standing, test_trip_times_equal_the_trip_summary
+caught  one count off by one: test_counts_are_a_recount_of_the_lines
+caught  seeds out of order: test_comparison_with_the_other_runs
+caught  cars that enter after 07:20 drawn 90 m out of place: test_no_line_is_faster_than_the_vehicles
+caught  a crosswalk light of the busway missing: test_committed_file_is_what_the_script_writes, test_red_bars_equal_the_signal_states
+caught  script: another seed: test_committed_file_is_what_the_script_writes, test_lines_are_where_sumo_has_the_vehicles, test_no_vehicle_leaves_a_stop_line_on_red, test_red_bars_equal_the_signal_states, test_standing_vehicles_are_the_ones_in_sumo, test_trip_times_equal_the_trip_summary
+caught  script: offset of the plan ignored: test_committed_file_is_what_the_script_writes
+caught  study: wave planned for 38 km/h: test_committed_file_is_what_the_script_writes, test_lines_are_where_sumo_has_the_vehicles, test_no_vehicle_leaves_a_stop_line_on_red, test_red_bars_equal_the_signal_states, test_standing_vehicles_are_the_ones_in_sumo, test_trip_times_equal_the_trip_summary
+caught  a red bar starts 2 s early: test_committed_file_is_what_the_script_writes, test_red_bars_equal_the_signal_states
+caught  one trip 1 s longer: test_a_line_lasts_as_long_as_its_trip
+caught  another car followed: test_followed_car_has_the_most_ordinary_change
+caught  trips that stand in more places, 331 to 31: test_counts_are_a_recount_of_the_lines
+caught  standing time of 40 late cars set to 0: test_a_line_stands_as_long_as_its_trip_did
+caught  a crosswalk light with a cycle of 150 s: test_committed_file_is_what_the_script_writes, test_red_bars_equal_the_signal_states
+caught  script: standing below 0.5 m/s: test_committed_file_is_what_the_script_writes
+caught  script: same place within 1 m: test_committed_file_is_what_the_script_writes
+caught  a red bar ends 1 s early: test_committed_file_is_what_the_script_writes, test_red_bars_equal_the_signal_states
+caught  one car drawn 32 s late: test_no_drawn_line_passes_through_a_red_bar, test_strip_counts_the_vehicles_drawn_as_standing
+caught  strip shifted by 10 s: test_committed_file_is_what_the_script_writes, test_standing_vehicles_are_the_ones_in_sumo, test_strip_counts_the_vehicles_drawn_as_standing
+caught  strip halved from 07:17 to 08:00: test_strip_counts_the_vehicles_drawn_as_standing
+caught  start of the drawing 1 km off: test_lines_are_where_sumo_has_the_vehicles
+caught  strip cut at 08:00: test_strip_counts_the_vehicles_drawn_as_standing
+caught  script: boarding counted as standing: test_committed_file_is_what_the_script_writes
+caught  script: places measured on the car lanes: test_committed_file_is_what_the_script_writes
+Seven of these passed unnoticed in earlier versions of the tests: one trip 1 s longer, 331 to 31, the halved strip, the cars out of place,
+the standing time of 40 cars, the start of the drawing and the 1 m place. Tests were added for them.
+An error in the page itself (sooner and later exchanged in web/lines.html) passes all 25 tests, because none opens the page.
+page-check.cjs catches it: 985 of 1001 checks pass, and the counts fail in all 8 views in English.
+
+Counts that are in the pull request but not in the page data, from the raw output of the two runs
+Side streets, trips with the id cross_ in tripinfo.xml: 760 cars, 322 faster with the wave, 352 slower, 86 unchanged
+Busway buses of the hour that stand 2 s or more at a red crosswalk light: 32 of 86 (287 s) together, 23 of 86 (208 s) with the wave
+Largest distance between a line and the position in SUMO, every 3 s of the whole hour: 7.9 m, at Av. Gilda toward São Bernardo
