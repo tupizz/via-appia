@@ -1,4 +1,8 @@
-Final checks on commit 070da2736ab94cca0c738bb4814a746cc4d16bfe
+Final commit: 83c904f. It rewrites one comment in tests/test_walking_speed.py and changes nothing else.
+The community check in this pull request failed on 070da27, because it read that comment as Latin.
+On 83c904f, in a new clean copy: pytest -q, 28 passed in 33.20s; community check, passed.
+
+The rest of this file was recorded on commit 070da2736ab94cca0c738bb4814a746cc4d16bfe
 Base: ee07e65150dd31d3c2d42d71eb7a3402fbb0976e
 Date: 2026-12-31T12:25Z
 Run from simulations/santo-andre-pereira-barreto in a clean copy of the commit, in a Linux container.
@@ -69,7 +73,7 @@ $ pytest web/tests (the hub that copies this page)
 1 passed in 0.31s
 
 $ community check (English, local links, whitespace)
-Community checks passed.
+Failed in this pull request on one comment. It passes on 83c904f, see the top of this file.
 
 $ published files changed against the base (expected: none)
 (none)
